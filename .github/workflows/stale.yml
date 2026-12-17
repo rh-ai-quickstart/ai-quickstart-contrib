@@ -17,5 +17,6 @@ jobs:
           only-issue-labels: 'Acknowledged' 
           days-before-issue-stale: 180 
           days-before-issue-close: 7
+          operations-per-run: 200
           stale-issue-message: 'This acknowledged issue will be closed automatically. It is tracked internally' 
           close-issue-message: 'Closing this issue. Tracking separately. Contact AI quickstart administration team with questions.'
