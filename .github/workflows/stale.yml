@@ -1,0 +1,21 @@
+name: Close Acknowledged Issues 
+
+on: 
+  schedule: 
+    - cron: '30 1 * * *' # runs daily at 1:30 utc
+  workflow_dispatch: 
+
+permissions: 
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest 
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-issue-labels: 'Acknowledged' 
+          days-before-issue-stale: 180 
+          days-before-issue-close: 7
+          stale-issue-message: 'This acknowledged issue will be closed automatically. It is tracked internally' 
+          close-issue-message: 'Closing this issue. Tracking separately. Contact AI quickstart administration team with questions.'
